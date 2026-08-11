@@ -36,6 +36,7 @@ public class PlayerController : MonoBehaviour
     Rigidbody2D rb;
     Animator anim;
     AudioSource audioSource;
+    public CameraShake cameraShake;
     // Start is called before the first frame update
     void Start()
     {
@@ -118,6 +119,7 @@ public class PlayerController : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        StartCoroutine(cameraShake.Shake(0.15f, 0.3f));
         Instantiate(explosionEffect, transform.position, transform.rotation);
         restartButton.style.display = DisplayStyle.Flex;
 
@@ -130,7 +132,7 @@ public class PlayerController : MonoBehaviour
 
         ShowHighScore();
 
-        Destroy(gameObject);
+        Destroy(gameObject, 0.05f);
         borders.SetActive(false);
     }
 

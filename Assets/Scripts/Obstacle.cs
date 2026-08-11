@@ -13,10 +13,12 @@ public class Obstacle : MonoBehaviour
     public GameObject bounceEffectPrefab;
 
     Rigidbody2D rb;
+    GameObject player;
 
     // Start is called before the first frame update
     void Start()
     {
+        player = GameObject.Find("Player");
         rb = GetComponent<Rigidbody2D>();
 
         float randomSize = Random.Range(minSize, maxSize);
@@ -24,9 +26,15 @@ public class Obstacle : MonoBehaviour
         transform.localScale = new Vector3(randomSize, randomSize, 1);
 
         float randomSpeed = Random.Range(minSpeed, maxSpeed) / randomSize;
-        Vector2 randomDirection = Random.insideUnitCircle;
 
-        rb.AddForce(randomDirection * randomSpeed);
+        if (player != null)
+        {
+            Vector2 direction = (player.transform.position - transform.position).normalized;
+
+            transform.up = direction;
+
+            rb.AddForce(direction * randomSpeed);
+        }
 
         float randomTorque = Random.Range(-maxSpinSpeed, maxSpinSpeed);
         rb.AddTorque(randomTorque);

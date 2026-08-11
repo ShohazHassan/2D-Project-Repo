@@ -269,7 +269,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &-5874794958683928246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284,8 +284,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minSize: 0.7
   maxSize: 1.5
-  minSpeed: 100
-  maxSpeed: 250
+  minSpeed: 250
+  maxSpeed: 500
   maxSpinSpeed: 10
   bounceEffectPrefab: {fileID: 8901233109100149353, guid: a98ec4aeb0b3ad244b3b0a98b470a5ed, type: 3}
 --- !u!61 &1393020515595183635
