@@ -12,6 +12,11 @@ public class PlayerController : MonoBehaviour
     public float maxSpeed = 5f;
     public float scoreMultiplier = 10f;
 
+    public float health;
+
+    public float maxHealth;
+    public float healthDecreaseRate;
+
     public GameObject borders;
 
     public ParticleSystem explosionEffect;
@@ -22,12 +27,15 @@ public class PlayerController : MonoBehaviour
     public InputAction lookPosition;
 
     public AudioClip wingsFlap;
+    public AudioClip collect;
 
     private float elapsedTime = 0f;
     private float score = 0f;
     private float highScore;
+    private float startPitch;
 
     public bool resetHighScore;
+
 
     private Label scoreText;
     private Label highScoreText;
@@ -45,9 +53,12 @@ public class PlayerController : MonoBehaviour
             ResetHighScore();
         }
 
+        health = maxHealth;
+
         audioSource = GetComponent<AudioSource>();
         anim = GetComponent<Animator>();
 
+        startPitch = audioSource.pitch;
         highScore = PlayerPrefs.GetFloat("HighScore", 0f);
 
         moveForward.Enable();
@@ -62,13 +73,18 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         restartButton.style.display = DisplayStyle.None;
         highScoreText.style.display = DisplayStyle.None;
+
+        Debug.Log(startPitch);
     }
 
     // Update is called once per frame
     void Update()
     {
+        elapsedTime += Time.deltaTime;
+
         MovePlayer();
         UpdateScore();
+        DecreaseHealth();
     }
 
     void MovePlayer()
@@ -109,15 +125,39 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void DecreaseHealth()
+    {
+        health -= healthDecreaseRate * Time.deltaTime;
+
+        if (health <= 0)
+        {
+            Die();
+        }
+    }
+
     void UpdateScore()
     {
-        elapsedTime += Time.deltaTime;
+        //elapsedTime += Time.deltaTime;
 
         score = Mathf.FloorToInt(elapsedTime * scoreMultiplier);
 
         scoreText.text = "Score: " + score;
     }
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Obstacle"))
+        {
+            Die();
+        }
+        else if (collision.gameObject.CompareTag("Insect"))
+        {
+            audioSource.pitch = 1;
+            audioSource.PlayOneShot(collect);
+            audioSource.pitch = startPitch;
+        }
+    }
+
+    void Die()
     {
         StartCoroutine(cameraShake.Shake(0.15f, 0.3f));
         Instantiate(explosionEffect, transform.position, transform.rotation);
@@ -132,7 +172,7 @@ public class PlayerController : MonoBehaviour
 
         ShowHighScore();
 
-        Destroy(gameObject, 0.05f);
+        Destroy(gameObject);
         borders.SetActive(false);
     }
 
