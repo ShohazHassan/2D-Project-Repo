@@ -6,9 +6,7 @@ public class Obstacle : MonoBehaviour
 {
     public float minSize = 0.5f;
     public float maxSize = 2.0f;
-    public float minSpeed = 50f;
-    public float maxSpeed = 150f;
-    public float maxSpinSpeed = 10f;
+    public float speed = 150f;
 
     public GameObject bounceEffectPrefab;
 
@@ -31,15 +29,13 @@ public class Obstacle : MonoBehaviour
         transform.localScale = new Vector3(randomSize, randomSize, 1);
         rb.mass *= randomSize;
 
-        float randomSpeed = Random.Range(minSpeed, maxSpeed);
-
         if (player != null)
         {
             Vector2 direction = (player.transform.position - transform.position).normalized;
 
             transform.up = direction;
 
-            rb.AddForce(direction * randomSpeed);
+            rb.AddForce(direction * speed);
         }
         else
         {
@@ -56,9 +52,9 @@ public class Obstacle : MonoBehaviour
 
         float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
 
-        if (rb.velocity.magnitude > maxSpeed)
+        if (rb.velocity.magnitude > speed)
         {
-            rb.velocity = rb.velocity.normalized * maxSpeed;
+            rb.velocity = rb.velocity.normalized * speed;
         }
 
         if (distanceToPlayer <= 3)
@@ -67,21 +63,7 @@ public class Obstacle : MonoBehaviour
             audioSource.PlayOneShot(flyby);
         }
     }
-    //private void OnCollisionEnter2D(Collision2D collision)
-    //{
-    //    if (collision.gameObject.CompareTag("Player"))
-    //    {
-    //        audioSource.PlayOneShot(screech);
-    //    }
-
-    //    Vector2 contactPoint = collision.GetContact(0).point;
-    //    GameObject bounceEffect = Instantiate(bounceEffectPrefab, contactPoint, Quaternion.identity);
-
-    //    bounceEffect.transform.localScale *= rb.velocity.magnitude;
-
-    //    Destroy(bounceEffect, 1f);
-    //}
-
+    
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))

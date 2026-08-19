@@ -286,9 +286,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minSize: 0.7
   maxSize: 1.5
-  minSpeed: 250
-  maxSpeed: 500
-  maxSpinSpeed: 10
+  speed: 150
   bounceEffectPrefab: {fileID: 8901233109100149353, guid: a98ec4aeb0b3ad244b3b0a98b470a5ed, type: 3}
   screech: {fileID: 8300000, guid: 8df9c047b27b5fe46a092b5f6564d2ae, type: 3}
   flyby: {fileID: 8300000, guid: 471a71c9b97948c459d86c1a848cefcd, type: 3}

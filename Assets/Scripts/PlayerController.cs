@@ -1,6 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -8,9 +11,9 @@ using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
+    [Header("Player Movement And Health")]
     public float thrustForce = 1f;
     public float maxSpeed = 5f;
-    public float scoreMultiplier = 10f;
 
     public float health;
 
@@ -19,72 +22,49 @@ public class PlayerController : MonoBehaviour
 
     public GameObject borders;
 
+    [Header("Effects")]
     public ParticleSystem explosionEffect;
 
-    public UIDocument uiDocument;
 
+    [Header("Input")]
     public InputAction moveForward;
     public InputAction lookPosition;
 
+    [Header("Audio")]
     public AudioClip wingsFlap;
     public AudioClip collect;
-
-    private float elapsedTime = 0f;
-    private float score = 0f;
-    private float highScore;
     private float startPitch;
 
-    public bool resetHighScore;
-
-
-    private Label scoreText;
-    private Label highScoreText;
-    private Button restartButton;
-
+    [Header("Required Components")]
     Rigidbody2D rb;
     Animator anim;
     AudioSource audioSource;
     public CameraShake cameraShake;
+
     // Start is called before the first frame update
     void Start()
     {
-        if (resetHighScore)
-        {
-            ResetHighScore();
-        }
-
         health = maxHealth;
 
         audioSource = GetComponent<AudioSource>();
         anim = GetComponent<Animator>();
 
         startPitch = audioSource.pitch;
-        highScore = PlayerPrefs.GetFloat("HighScore", 0f);
 
         moveForward.Enable();
         lookPosition.Enable();
 
-        restartButton = uiDocument.rootVisualElement.Q<Button>("RestartButton");
-        scoreText = uiDocument.rootVisualElement.Q<Label>("ScoreLabel");
-        highScoreText = uiDocument.rootVisualElement.Q<Label>("HighScoreLabel");
-
-        restartButton.clicked += ReloadScene;
-
         rb = GetComponent<Rigidbody2D>();
-        restartButton.style.display = DisplayStyle.None;
-        highScoreText.style.display = DisplayStyle.None;
-
-        Debug.Log(startPitch);
     }
 
     // Update is called once per frame
     void Update()
     {
-        elapsedTime += Time.deltaTime;
-
-        MovePlayer();
-        UpdateScore();
-        DecreaseHealth();
+        if (!GameManager.Instance.isGameOver)
+        {
+            MovePlayer();
+            DecreaseHealth();
+        }
     }
 
     void MovePlayer()
@@ -125,35 +105,31 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void DecreaseHealth()
+    public event System.Action HealthChanged;
+
+    public void DecreaseHealth()
     {
         health -= healthDecreaseRate * Time.deltaTime;
+
+        HealthChanged?.Invoke();
 
         if (health <= 0)
         {
             Die();
         }
     }
-
-    void UpdateScore()
-    {
-        //elapsedTime += Time.deltaTime;
-
-        score = Mathf.FloorToInt(elapsedTime * scoreMultiplier);
-
-        scoreText.text = "Score: " + score;
-    }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Obstacle"))
         {
+            health = 0;
+            HealthChanged?.Invoke();
             Die();
         }
         else if (collision.gameObject.CompareTag("Insect"))
         {
             audioSource.pitch = 1;
             audioSource.PlayOneShot(collect);
-            audioSource.pitch = startPitch;
         }
     }
 
@@ -161,39 +137,15 @@ public class PlayerController : MonoBehaviour
     {
         StartCoroutine(cameraShake.Shake(0.15f, 0.3f));
         Instantiate(explosionEffect, transform.position, transform.rotation);
-        restartButton.style.display = DisplayStyle.Flex;
 
-        if (score > highScore)
-        {
-            highScore = score;
-            PlayerPrefs.SetFloat("HighScore", highScore);
-            PlayerPrefs.Save();
-        }
-
-        ShowHighScore();
+        GameManager.Instance.GameOver();
 
         Destroy(gameObject);
         borders.SetActive(false);
     }
-
-    void ReloadScene()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
-
-    void ShowHighScore()
-    {
-        highScoreText.text = $"High Score: {highScore}";
-        highScoreText.style.display = DisplayStyle.Flex;
-    }
-
-    private void ResetHighScore()
-    {
-        PlayerPrefs.SetFloat("HighScore", 0);
-    }
-
     public void PlayFlapSound()
     {
+        audioSource.pitch = startPitch;
         audioSource.PlayOneShot(wingsFlap);
     }
 }

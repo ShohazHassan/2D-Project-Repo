@@ -5846,13 +5846,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   thrustForce: 15
   maxSpeed: 25
-  scoreMultiplier: 10
   health: 0
   maxHealth: 250
   healthDecreaseRate: 10
   borders: {fileID: 2036041313}
   explosionEffect: {fileID: 1574360495155916583, guid: 9e353f90c0970194d8ba7005bad91ea2, type: 3}
-  uiDocument: {fileID: 1334386577}
   moveForward:
     m_Name: Move Forward
     m_Type: 1
@@ -5889,7 +5887,6 @@ MonoBehaviour:
     m_Flags: 0
   wingsFlap: {fileID: 8300000, guid: 156892010467b6644bb97d3f5f359be5, type: 3}
   collect: {fileID: 8300000, guid: 9ef02adbe8486674ba49b5bb5991dabd, type: 3}
-  resetHighScore: 0
   cameraShake: {fileID: 437059870}
 --- !u!61 &475921016
 BoxCollider2D:
@@ -7299,6 +7296,56 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1860946992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1860946994}
+  - component: {fileID: 1860946993}
+  m_Layer: 0
+  m_Name: Game Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1860946993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860946992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 036c1e4f7e437c840ae620542f06d05f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiDocument: {fileID: 1334386577}
+  playerController: {fileID: 475921015}
+  spawnManager: {fileID: 0}
+  scoreMultiplier: 10
+  resetHighScore: 0
+  isGameOver: 0
+--- !u!4 &1860946994
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860946992}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.008593865, y: -4.2128468, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1892629367
 GameObject:
   m_ObjectHideFlags: 0
@@ -7833,3 +7880,4 @@ SceneRoots:
   - {fileID: 196910476}
   - {fileID: 717307129}
   - {fileID: 2132035399}
+  - {fileID: 1860946994}
