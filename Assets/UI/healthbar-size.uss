@@ -1,3 +1,21 @@
 .healthbar-size {
     width: 500px;
 }
+
+.buttons:hover {
+    transition-property: all;
+    transition-duration: 0.1s;
+    scale: 1.1 1.1;
+    transition-timing-function: ease;
+}
+
+.buttons:active {
+    transition-property: all;
+    transition-duration: 0.1s;
+    -unity-background-image-tint-color: rgb(255, 212, 11);
+    transition-timing-function: ease-in-out;
+}
+
+.buttons {
+    -unity-background-image-tint-color: rgb(160, 255, 187);
+}

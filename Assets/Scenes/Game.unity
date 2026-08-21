@@ -5831,7 +5831,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &475921015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5847,8 +5847,8 @@ MonoBehaviour:
   thrustForce: 15
   maxSpeed: 25
   health: 0
-  maxHealth: 250
-  healthDecreaseRate: 10
+  maxHealth: 100
+  healthDecreaseRate: 3
   borders: {fileID: 2036041313}
   explosionEffect: {fileID: 1574360495155916583, guid: 9e353f90c0970194d8ba7005bad91ea2, type: 3}
   moveForward:
@@ -7326,8 +7326,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   uiDocument: {fileID: 1334386577}
+  colors:
+  - {r: 0.15294118, g: 0.7058824, b: 0, a: 1}
+  - {r: 0.8396226, g: 0.68687034, b: 0.04356533, a: 1}
+  - {r: 0.8584906, g: 0.020247417, b: 0.10833891, a: 1}
   playerController: {fileID: 475921015}
-  spawnManager: {fileID: 0}
+  spawnManager: {fileID: 2132035400}
   scoreMultiplier: 10
   resetHighScore: 0
   isGameOver: 0
