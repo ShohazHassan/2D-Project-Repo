@@ -284,10 +284,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e35a6e14d1511904a949c1ac54b90250, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minSize: 0.7
-  maxSize: 1
+  minSize: 1
+  maxSize: 1.3
   speed: 500
-  bounceEffectPrefab: {fileID: 8901233109100149353, guid: a98ec4aeb0b3ad244b3b0a98b470a5ed, type: 3}
   screech: {fileID: 8300000, guid: 8df9c047b27b5fe46a092b5f6564d2ae, type: 3}
   flyby: {fileID: 8300000, guid: 471a71c9b97948c459d86c1a848cefcd, type: 3}
 --- !u!61 &1393020515595183635
@@ -356,7 +355,7 @@ AudioSource:
   m_GameObject: {fileID: 1648356167001851192}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7355940604109831638, guid: 11347c6b7caa01045b214eae864141e7, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1

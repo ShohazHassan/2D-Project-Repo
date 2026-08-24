@@ -1,13 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
@@ -21,6 +15,8 @@ public class PlayerController : MonoBehaviour
     public float healthDecreaseRate;
 
     public GameObject borders;
+
+    public HealthBar healthBar;
 
     [Header("Effects")]
     public ParticleSystem explosionEffect;
@@ -45,6 +41,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         health = maxHealth;
+        healthBar.SetMaxHealth(maxHealth);
 
         audioSource = GetComponent<AudioSource>();
         anim = GetComponent<Animator>();
@@ -111,7 +108,7 @@ public class PlayerController : MonoBehaviour
     {
         health -= healthDecreaseRate * Time.deltaTime;
 
-        HealthChanged?.Invoke();
+        healthBar.SetHealth(health);
 
         if (health <= 0)
         {

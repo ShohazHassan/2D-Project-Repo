@@ -8,8 +8,6 @@ public class Obstacle : MonoBehaviour
     public float maxSize = 2.0f;
     public float speed = 150f;
 
-    public GameObject bounceEffectPrefab;
-
     public AudioClip screech;
     public AudioClip flyby;
 
@@ -27,7 +25,6 @@ public class Obstacle : MonoBehaviour
         float randomSize = Random.Range(minSize, maxSize);
 
         transform.localScale = new Vector3(randomSize, randomSize, 1);
-        rb.mass *= randomSize;
 
         if (player != null)
         {
@@ -70,11 +67,5 @@ public class Obstacle : MonoBehaviour
         {
             audioSource.PlayOneShot(screech);
         }
-        GameObject bounceEffect = Instantiate(bounceEffectPrefab, transform.position, Quaternion.identity);
-
-        bounceEffect.transform.localScale *= rb.velocity.magnitude;
-
-        Destroy(bounceEffect, 1f);
-
     }
 }

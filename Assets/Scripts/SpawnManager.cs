@@ -22,12 +22,6 @@ public class SpawnManager : MonoBehaviour
         InvokeRepeating("SpawnInsects", startSpawnDelay, spawnRate);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     void SpawnBirds()
     {
         if (player == null)

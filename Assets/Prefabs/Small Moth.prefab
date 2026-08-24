@@ -216,7 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 4
   rotationSpeed: 40
-  healthToAdd: 70
+  healthToAdd: 50
 --- !u!114 &-2187636137435649770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -283,7 +283,7 @@ AudioSource:
   m_GameObject: {fileID: 3046069135755932073}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 7355940604109831638, guid: 11347c6b7caa01045b214eae864141e7, type: 2}
   m_audioClip: {fileID: 8300000, guid: 1be725b1821dd6542ae6998d445499d7, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.7
