@@ -12,6 +12,7 @@ public class HealthBar : MonoBehaviour
 
     public float colorShiftDuration = 15f;
 
+    public Animator iconAnim;
     private void Start()
     {
         colors = new List<Color> { Color.green, Color.yellow, Color.red };
@@ -30,14 +31,17 @@ public class HealthBar : MonoBehaviour
 
         if (health < slider.maxValue * 0.25f)
         {
+            iconAnim.SetBool("LowHealth", true);
             fill.color = Color.Lerp(fill.color, colors[2], colorShiftDuration * Time.deltaTime);
         }
         else if (health < slider.maxValue * 0.5f)
         {
+            iconAnim.SetBool("LowHealth", false);
             fill.color = Color.Lerp(fill.color, colors[1], colorShiftDuration * Time.deltaTime);
         }
         else
         {
+            iconAnim.SetBool("LowHealth", false);
             fill.color = Color.Lerp(fill.color, colors[0], colorShiftDuration * Time.deltaTime);
         }
     }
