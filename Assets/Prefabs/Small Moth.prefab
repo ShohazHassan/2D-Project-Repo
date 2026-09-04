@@ -238,7 +238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 4
   rotationSpeed: 40
-  healthToAdd: 50
+  healthToAdd: 20
 --- !u!114 &-2187636137435649770
 MonoBehaviour:
   m_ObjectHideFlags: 0

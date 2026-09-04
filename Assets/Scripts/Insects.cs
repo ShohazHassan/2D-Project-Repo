@@ -56,7 +56,6 @@ public class Insects : MonoBehaviour
 
         if (playerScript.health >= playerScript.maxHealth)
         {
-            Debug.Log("Health is already full");
             return;
         }
 
@@ -64,8 +63,6 @@ public class Insects : MonoBehaviour
         float healthAdded = Mathf.Min(healthToAdd, healthNeeded);
 
         playerScript.health += healthAdded;
-
-        Debug.Log($"Health added {healthAdded} while needed {healthNeeded}");
     }
 
     IEnumerator ChangeDirection()

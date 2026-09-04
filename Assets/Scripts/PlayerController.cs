@@ -29,7 +29,6 @@ public class PlayerController : MonoBehaviour
     [Header("Audio")]
     public AudioClip wingsFlap;
     public AudioClip collect;
-    private float startPitch;
 
     [Header("Required Components")]
     Rigidbody2D rb;
@@ -46,8 +45,6 @@ public class PlayerController : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         anim = GetComponent<Animator>();
 
-        startPitch = audioSource.pitch;
-
         moveForward.Enable();
         lookPosition.Enable();
 
@@ -61,6 +58,7 @@ public class PlayerController : MonoBehaviour
         {
             MovePlayer();
             DecreaseHealth();
+            ClampToCamera();
         }
     }
 
@@ -125,7 +123,6 @@ public class PlayerController : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag("Insect"))
         {
-            audioSource.pitch = 1;
             audioSource.PlayOneShot(collect);
         }
     }
@@ -142,7 +139,26 @@ public class PlayerController : MonoBehaviour
     }
     public void PlayFlapSound()
     {
-        audioSource.pitch = startPitch;
         audioSource.PlayOneShot(wingsFlap);
+    }
+
+    void ClampToCamera()
+    {
+        Camera cam = Camera.main;
+
+        Vector3 pos = transform.position;
+
+        float halfCamHeight = cam.orthographicSize;
+        float halfCamWidth = halfCamHeight * cam.aspect;
+
+        float halfPlayerHeight = transform.localScale.y / 2;
+        float halfPlayerWidth = transform.localScale.x / 2;
+
+        Vector3 camPos = cam.transform.position;
+
+        pos.x = Mathf.Clamp(pos.x, camPos.x - halfCamWidth + halfPlayerWidth, camPos.x + halfCamWidth - halfPlayerWidth);
+        pos.y = Mathf.Clamp(pos.y, camPos.y - halfCamHeight + halfPlayerHeight, camPos.y + halfCamHeight - halfPlayerHeight);
+
+        transform.position = pos;
     }
 }

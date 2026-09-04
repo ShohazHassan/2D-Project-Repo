@@ -18,15 +18,18 @@ public class GameManager : MonoBehaviour
     [Header("Score System")]
     public float scoreMultiplier = 10f;
 
-    private float elapsedTime = 0f;
-    private float score = 0f;
-    private float highScore;
+    public int score { get; private set; }
 
-    public bool resetHighScore;
+    private float elapsedTime = 0f;
+    private int highScore;
 
     [Header("Game State")]
     public bool isGameOver;
 
+    [Header("Increasing Difficulty")]
+    [SerializeField] int difficultyMilestone = 200;
+    [SerializeField] int maxDifficulty = 5;
+    public int difficultyLevel { get; private set; }
     private void Awake()
     {
         Instance = this;
@@ -37,14 +40,11 @@ public class GameManager : MonoBehaviour
     {
         isGameOver = false;
 
-        if (resetHighScore)
-        {
-            ResetHighScore();
-        }
+        difficultyLevel = 1;
 
         gameOverPanel.SetActive(false);
 
-        highScore = PlayerPrefs.GetFloat("HighScore", 0f);
+        highScore = PlayerPrefs.GetInt("HighScore", 0);
     }
 
     private void Update()
@@ -62,6 +62,8 @@ public class GameManager : MonoBehaviour
         score = Mathf.FloorToInt(elapsedTime * scoreMultiplier);
 
         scoreText.text = $"Score: {score}";
+
+        IncreaseDifficulty();
     }
 
     public void GameOver()
@@ -71,17 +73,15 @@ public class GameManager : MonoBehaviour
         if (score > highScore)
         {
             highScore = score;
-            PlayerPrefs.SetFloat("HighScore", highScore);
+            PlayerPrefs.SetInt("HighScore", highScore);
             PlayerPrefs.Save();
         }
 
         highScoreText.text = $"High Score: {highScore}";
         gameOverPanel.SetActive(true);
     }
-
-    private void ResetHighScore()
+    void IncreaseDifficulty()
     {
-        PlayerPrefs.SetFloat("HighScore", 0);
-        PlayerPrefs.Save();
+        difficultyLevel = Mathf.Min((score / difficultyMilestone) + 1, maxDifficulty);
     }
 }

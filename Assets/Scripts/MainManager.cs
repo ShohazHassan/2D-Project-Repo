@@ -7,7 +7,7 @@ public class MainManager : MonoBehaviour
 {
     public TextMeshProUGUI highScoreText;
 
-    private float highScore;
+    private int highScore;
 
     private void Update()
     {
@@ -15,7 +15,7 @@ public class MainManager : MonoBehaviour
     }
     void ShowHighScore()
     {
-        highScore = PlayerPrefs.GetFloat("HighScore");
+        highScore = PlayerPrefs.GetInt("HighScore");
         highScoreText.text = $"High Score: {highScore}";
     }
 }

@@ -132,7 +132,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 5
   rotationSpeed: 50
-  healthToAdd: 30
+  healthToAdd: 15
 --- !u!114 &-2187636137435649770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,27 +445,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5806716336440460615, guid: d496b09395a74744a832716a03e376b9, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5806716336440460615, guid: d496b09395a74744a832716a03e376b9, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5806716336440460615, guid: d496b09395a74744a832716a03e376b9, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5806716336440460615, guid: d496b09395a74744a832716a03e376b9, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5806716336440460615, guid: d496b09395a74744a832716a03e376b9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 5806716336440460615, guid: d496b09395a74744a832716a03e376b9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 5806716336440460615, guid: d496b09395a74744a832716a03e376b9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z

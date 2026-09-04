@@ -8,9 +8,13 @@ using UnityEngine.SceneManagement;
 
 public class UIButtonsFunctions : MonoBehaviour
 {
+    public Animator transition;
+
+    public float transitionTime = 1f;
+
     public void PlayGame()
     {
-        SceneManager.LoadScene("Game");
+        StartCoroutine(Transition("Game"));
     }
 
     public void RestartGame()
@@ -21,7 +25,7 @@ public class UIButtonsFunctions : MonoBehaviour
 
     public void BackToMenu()
     {
-        SceneManager.LoadScene("Main Menu");
+        StartCoroutine(Transition("Main Menu"));
         Time.timeScale = 1;
     }
 
@@ -32,5 +36,19 @@ public class UIButtonsFunctions : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+    public void ResetHighScore()
+    {
+        PlayerPrefs.SetInt("HighScore", 0);
+        PlayerPrefs.Save();
+    }
+
+    IEnumerator Transition(string sceneToLoad)
+    {
+        transition.SetTrigger("Start");
+
+        yield return new WaitForSeconds(transitionTime);
+
+        SceneManager.LoadScene(sceneToLoad);
     }
 }
